@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Obsession — Book Store</title>
+  <meta name="description" content="Full-stack book landing page with backend, account and demo checkout." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="header">
+    <a class="brand" href="#home">
+      <span class="brand-mark">O</span>
+      <span>OBSESSION</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="#book">Книга</a>
+      <a href="#shop">Магазин</a>
+      <a href="#account">Личный кабинет</a>
+      <button class="mini-cart" id="cartButton">Корзина <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Dark romance · crime · secrets</p>
+        <h1>Любовь — не слабость. Иногда это улика.</h1>
+        <p class="hero-text">
+          Полноценный прототип сайта: backend, база данных, регистрация, вход,
+          товары, корзина, демо-покупка и личная библиотека.
+        </p>
+        <div class="actions">
+          <a href="#shop" class="btn primary">Купить книгу</a>
+          <a href="#account" class="btn secondary">Войти в кабинет</a>
+        </div>
+      </div>
+
+      <div class="cover-shell">
+        <div class="cover">
+          <p>A NOVEL</p>
+          <h2>OBSESSION</h2>
+          <span>where love becomes evidence</span>
+          <strong>HOLLY SHELTON</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split" id="book">
+      <div>
+        <p class="eyebrow">Что внутри</p>
+        <h2>Не просто лендинг, а заготовка настоящего книжного магазина.</h2>
+      </div>
+      <div class="copy">
+        <p>
+          Backend написан на Node.js/Express. Пользователи и заказы хранятся в SQLite.
+          Пароли хешируются через bcrypt, авторизация работает через JWT.
+        </p>
+        <p>
+          Покупка пока демо: после нажатия “Оплатить” заказ создаётся как paid_demo,
+          а книга появляется в личной библиотеке. Для настоящих платежей нужен Stripe/PayPal.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="section-head">
+        <p class="eyebrow">Shop</p>
+        <h2>Купить книгу</h2>
+        <p>Товары загружаются с backend API: <code>/api/products</code></p>
+      </div>
+
+      <div class="products" id="products">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </section>
+
+    <section class="section account-section" id="account">
+      <div class="account-grid">
+        <div class="panel">
+          <p class="eyebrow">Account</p>
+          <h2>Личный кабинет</h2>
+          <p class="muted">
+            Зарегистрируйся или войди. После демо-покупки книги появятся в библиотеке.
+          </p>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="login">Вход</button>
+            <button class="tab" data-tab="register">Регистрация</button>
+          </div>
+
+          <form class="auth-form active" id="loginForm">
+            <label>Email <input type="email" name="email" required placeholder="you@email.com"></label>
+            <label>Пароль <input type="password" name="password" required placeholder="минимум 6 символов"></label>
+            <button class="btn primary" type="submit">Войти</button>
+          </form>
+
+          <form class="auth-form" id="registerForm">
+            <label>Имя <input type="text" name="name" required placeholder="Holly"></label>
+            <label>Email <input type="email" name="email" required placeholder="you@email.com"></label>
+            <label>Пароль <input type="password" name="password" required placeholder="минимум 6 символов"></label>
+            <button class="btn primary" type="submit">Создать аккаунт</button>
+          </form>
+
+          <div class="message" id="authMessage"></div>
+        </div>
+
+        <div class="panel dashboard">
+          <div class="dash-top">
+            <div>
+              <p class="eyebrow">Library</p>
+              <h2 id="userTitle">Вы не вошли</h2>
+            </div>
+            <button class="btn small secondary hidden" id="logoutBtn">Выйти</button>
+          </div>
+
+          <div id="library" class="library-empty">
+            Войдите в аккаунт, чтобы увидеть купленные книги.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-head">
+      <h3>Корзина</h3>
+      <button class="icon-btn" id="closeCart">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Итого</span>
+        <strong id="cartTotal">€0.00</strong>
+      </div>
+      <button class="btn primary full" id="checkoutBtn">Оплатить демо</button>
+      <p class="fine-print">
+        Это демо-покупка. Деньги не списываются. Для реальной оплаты подключается Stripe/PayPal.
+      </p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
